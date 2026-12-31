@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Все возможности проекта ИИшко</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white min-h-screen">
+  <!-- Основной контейнер -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Шапка -->
+    <header class="mb-8 pb-6 border-b border-zinc-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Все возможности проекта ИИшко
+          </h1>
+          <p class="mt-2 text-sm text-zinc-400">
+            Полный список функций и режимов работы
+          </p>
+        </div>
+        <a
+          href="https://aishko.pages.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-sm font-medium text-zinc-100 transition-colors shrink-0"
+        >
+          <span>Открыть ИИшко</span>
+          <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Поиск и управление секциями -->
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg
+            class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Поиск по возможностям..."
+            aria-label="Поиск по возможностям"
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors"
+          />
+          <button
+            id="clearSearch"
+            type="button"
+            aria-label="Очистить поиск"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="toggleAllBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-sm font-medium text-zinc-300 transition-colors whitespace-nowrap"
+        >
+          Свернуть всё
+        </button>
+      </div>
+    </header>
+
+    <!-- Список категорий -->
+    <main id="categoriesContainer" class="space-y-4">
+      <!-- 1. Голос, диалог и режимы работы -->
+      <section class="category-card rounded-2xl bg-zinc-900/50 border border-zinc-800/90 overflow-hidden">
+        <button
+          type="button"
+          class="category-toggle w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-zinc-900/90 transition-colors"
+          aria-expanded="true"
+        >
+          <h2 class="text-base sm:text-lg font-semibold text-white">
+            1. Голос, диалог и режимы работы
+          </h2>
+          <svg
+            class="chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200 rotate-180"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="category-content px-5 pb-5 border-t border-zinc-800/60">
+          <ul class="mt-4 space-y-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Режимы общения:</strong> «Живой разговор» (с самостоятельным вклиниванием, дополнениями и реакциями по решению модели) и «Запрос–ответ» (с опцией умного конца фразы).</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Режимы отправки голоса:</strong> авто-отправка по паузе/концу фразы и ручной режим «По кнопке (рация)».</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Перебивание и контроль речи:</strong> перебивание голосом с защитой от эха и шума, нажатием по сфере/глазам, кнопка «Стоп» и пропуск озвучки на текущий ответ без смены общей громкости.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Регулировка звука:</strong> включение/выключение озвучки и всплывающий регулятор громкости.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Локальный нейросетевой голос и распознавание:</strong> синтез речи с кэшированием в браузере, выбор тембра/профиля, мультиязычное распознавание, подсказки по ходу набора и учёт источника ввода (голос/текст).</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Пауза при печати:</strong> в живом режиме модель может коротко реагировать на незавершённый черновик в чате.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. Модели, провайдеры и контекст -->
+      <section class="category-card rounded-2xl bg-zinc-900/50 border border-zinc-800/90 overflow-hidden">
+        <button
+          type="button"
+          class="category-toggle w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-zinc-900/90 transition-colors"
+          aria-expanded="true"
+        >
+          <h2 class="text-base sm:text-lg font-semibold text-white">
+            2. Модели, провайдеры и контекст
+          </h2>
+          <svg
+            class="chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200 rotate-180"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="category-content px-5 pb-5 border-t border-zinc-800/60">
+          <ul class="mt-4 space-y-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Серверная защита ключей:</strong> ключи хранятся и используются на сервере, не утекая в клиентский код.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Выбор агента и мультимодальность:</strong> встроенные модели с поддержкой текста, фото и/или видео (включая выбор конкретной стороны камеры и запись клипа с конца потока).</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Свои API и провайдеры:</strong> подключение сторонних ключей и кастомных эндпоинтов с автоопределением протокола и отдельными списками моделей по разделам.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Контекст и сжатие:</strong> индикатор заполненности контекста, предупреждение при смене на меньшее окно и сжатие памяти силами модели с сохранением полной истории в чате.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Память между чатами:</strong> опциональное обращение к другим диалогам через агентский поиск/выжимку.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. Сфера, эмоции и управление телом -->
+      <section class="category-card rounded-2xl bg-zinc-900/50 border border-zinc-800/90 overflow-hidden">
+        <button
+          type="button"
+          class="category-toggle w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-zinc-900/90 transition-colors"
+          aria-expanded="true"
+        >
+          <h2 class="text-base sm:text-lg font-semibold text-white">
+            3. Сфера, эмоции и управление телом
+          </h2>
+          <svg
+            class="chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200 rotate-180"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="category-content px-5 pb-5 border-t border-zinc-800/60">
+          <ul class="mt-4 space-y-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">3D-сфера ИИшко:</strong> вращение взгляда с перспективным искажением, слежение за курсором/прикосновением, чтение субтитров и тактильный отклик на нажатие.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Глаза и веки:</strong> раздельное управление левым и правым глазом, моргание по клику на конкретный глаз, эмоции (радость, грусть, злость, усталость, удивление, прищур) и настраиваемый рот.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Движения и жесты:</strong> перемещение в пикселях от центра безопасной зоны, масштаб, перекаты, наклон, кивки/отрицания, дрожь, паузы и смена цвета сферы/фона.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Кастомный вид сферы:</strong> поддержка обновления внешнего вида сферы через HTML/CSS/метрики речи и взгляда.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. 2D-сцена, графика и медиа -->
+      <section class="category-card rounded-2xl bg-zinc-900/50 border border-zinc-800/90 overflow-hidden">
+        <button
+          type="button"
+          class="category-toggle w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-zinc-900/90 transition-colors"
+          aria-expanded="true"
+        >
+          <h2 class="text-base sm:text-lg font-semibold text-white">
+            4. 2D-сцена, графика и медиа
+          </h2>
+          <svg
+            class="chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200 rotate-180"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="category-content px-5 pb-5 border-t border-zinc-800/60">
+          <ul class="mt-4 space-y-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Объекты на сцене:</strong> SVG-графика, текстовые подписи, привязка к сфере или другим объектам, слои, прозрачность, анимации (орбиты, патруль, отскок, маятник, вращение с выбором центра) и опрос состояния сцены.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Интерактивные HTML/Canvas-виджеты:</strong> виджеты с двусторонним мостом событий, счётом/состоянием и очередью реакций во время речи.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Поиск в сети:</strong> веб-поиск, поиск и проверка изображений (в том числе с учётом прозрачности), поиск музыки/радио и видео.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Камера, экран и вложения:</strong> съёмка фото, демонстрация экрана, drag-and-drop и вставка из буфера обмена, предпросмотр, обрезка фото/видео/аудио, рисование поверх фото и расшифровка аудио/видео при необходимости.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Файлы, проекты и интерфейс -->
+      <section class="category-card rounded-2xl bg-zinc-900/50 border border-zinc-800/90 overflow-hidden">
+        <button
+          type="button"
+          class="category-toggle w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-zinc-900/90 transition-colors"
+          aria-expanded="true"
+        >
+          <h2 class="text-base sm:text-lg font-semibold text-white">
+            5. Файлы, проекты и интерфейс
+          </h2>
+          <svg
+            class="chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200 rotate-180"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="category-content px-5 pb-5 border-t border-zinc-800/60">
+          <ul class="mt-4 space-y-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Генерация и правка файлов:</strong> создание одиночных файлов и ZIP-проектов с учётом лимитов модели, дерево файлов, предпросмотр кода/HTML (включая полноэкранный режим), скачивание и живые хотфиксы во время сборки.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Чаты и ветки:</strong> список чатов, поиск, переименование, подтверждение удаления, экспорт/импорт в JSON, дерево веток с сохранением сцены, сворачивание длинных сообщений и уведомления при закрытом чате.</span>
+            </li>
+            <li class="feature-item flex gap-3">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
+              <span><strong class="font-medium text-zinc-100">Адаптивность и горячие клавиши:</strong> выдвижные панели с изменением ширины на ПК и нижними шторками на мобильных, настраиваемые горячие клавиши, переключатель способностей сцены и тумблер режима агентов.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Сообщение при пустом поиске -->
+    <div id="noResults" class="hidden text-center py-12 px-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+      <p class="text-zinc-400 text-sm">По вашему запросу ничего не найдено.</p>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="mt-10 pt-6 border-t border-zinc-800/80 text-center text-xs text-zinc-500">
+      <a
+        href="https://aishko.pages.dev/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-zinc-300 transition-colors"
+      >
+        https://aishko.pages.dev/
+      </a>
+    </footer>
+  </div>
+
+  <!-- Логика сворачивания и поиска -->
+  <script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearch');
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+      const cards = Array.from(document.querySelectorAll('.category-card'));
+      const noResults = document.getElementById('noResults');
+
+      function setCardExpanded(card, expanded) {
+        const btn = card.querySelector('.category-toggle');
+        const content = card.querySelector('.category-content');
+        const chevron = card.querySelector('.chevron');
+
+        btn.setAttribute('aria-expanded', String(expanded));
+        if (expanded) {
+          content.classList.remove('hidden');
+          chevron.classList.add('rotate-180');
+        } else {
+          content.classList.add('hidden');
+          chevron.classList.remove('rotate-180');
+        }
+      }
+
+      function updateToggleAllLabel() {
+        const visibleCards = cards.filter((c) => !c.classList.contains('hidden'));
+        const allCollapsed =
+          visibleCards.length > 0 &&
+          visibleCards.every(
+            (c) => c.querySelector('.category-toggle').getAttribute('aria-expanded') === 'false'
+          );
+        toggleAllBtn.textContent = allCollapsed ? 'Развернуть всё' : 'Свернуть всё';
+      }
+
+      // Клик по заголовку категории
+      cards.forEach((card) => {
+        const btn = card.querySelector('.category-toggle');
+        btn.addEventListener('click', () => {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          setCardExpanded(card, !isExpanded);
+          updateToggleAllLabel();
+        });
+      });
+
+      // Кнопка «Свернуть всё / Развернуть всё»
+      toggleAllBtn.addEventListener('click', () => {
+        const visibleCards = cards.filter((c) => !c.classList.contains('hidden'));
+        const shouldExpand = visibleCards.every(
+          (c) => c.querySelector('.category-toggle').getAttribute('aria-expanded') === 'false'
+        );
+        visibleCards.forEach((card) => setCardExpanded(card, shouldExpand));
+        updateToggleAllLabel();
+      });
+
+      // Поиск по тексту
+      function applyFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+        let visibleCardsCount = 0;
+
+        cards.forEach((card) => {
+          const title = card.querySelector('h2').textContent.toLowerCase();
+          const items = Array.from(card.querySelectorAll('.feature-item'));
+          const titleMatches = query.length > 0 && title.includes(query);
+
+          let matchingItems = 0;
+          items.forEach((item) => {
+            const text = item.textContent.toLowerCase();
+            const isMatch = query.length === 0 || titleMatches || text.includes(query);
+            item.classList.toggle('hidden', !isMatch);
+            if (isMatch) matchingItems++;
+          });
+
+          const showCard = matchingItems > 0;
+          card.classList.toggle('hidden', !showCard);
+
+          if (showCard) {
+            visibleCardsCount++;
+            if (query.length > 0) {
+              setCardExpanded(card, true);
+            }
+          }
+        });
+
+        noResults.classList.toggle('hidden', visibleCardsCount > 0);
+        updateToggleAllLabel();
+      }
+
+      searchInput.addEventListener('input', applyFilter);
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
